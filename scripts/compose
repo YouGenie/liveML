@@ -1,0 +1,8 @@
+#!/bin/sh
+set -eu
+cd "$(dirname "$0")/.."
+export SOURCE_COMMIT="${SOURCE_COMMIT:-$(git rev-parse HEAD)}"
+export IMAGE_TAG="${IMAGE_TAG:-$(printf '%.12s' "$SOURCE_COMMIT")}"
+export HOST_UID="$(id -u)" HOST_GID="$(id -g)"
+mkdir -p .runtime
+exec docker compose "$@"

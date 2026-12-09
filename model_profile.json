@@ -1,0 +1,10 @@
+{
+  "id": "gemma-4-12b",
+  "source": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/tree/40b870b",
+  "filename": "gemma-4-12B-it-Q4_K_M.gguf",
+  "sha256": null,
+  "lm_studio": null,
+  "runtime": null,
+  "load": {"context": 2048, "gpu_offload": "full", "thinking": false},
+  "generation": {"temperature": 0.0, "max_tokens": 128, "seed": 42}
+}

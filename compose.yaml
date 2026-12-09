@@ -1,0 +1,49 @@
+x-project: &project
+  image: ticket-router:${IMAGE_TAG:-dev}
+  build:
+    context: .
+    target: project
+  user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
+  network_mode: host
+  volumes:
+    - ./.runtime:/project/.runtime
+    - ./model_profile.json:/project/model_profile.json:ro
+  environment: &environment
+    SOURCE_COMMIT: ${SOURCE_COMMIT:-}
+    LM_BASE_URL: ${LM_BASE_URL:-http://127.0.0.1:1234/v1}
+    LM_TIMEOUT_SECONDS: ${LM_TIMEOUT_SECONDS:-90}
+    LM_API_TOKEN: ${LM_API_TOKEN:-}
+    MLFLOW_TRACKING_URI: http://127.0.0.1:5000
+    RELEASE_ID: ${RELEASE_ID:-}
+
+services:
+  api:
+    <<: *project
+  mlflow:
+    <<: *project
+    command:
+      - mlflow
+      - server
+      - --host
+      - 127.0.0.1
+      - --port
+      - "5000"
+      - --workers
+      - "1"
+      - --backend-store-uri
+      - sqlite:////project/.runtime/mlflow.db
+      - --artifacts-destination
+      - /project/.runtime/mlflow-artifacts
+      - --serve-artifacts
+  airflow:
+    <<: *project
+    image: ticket-router-airflow:${IMAGE_TAG:-dev}
+    build:
+      context: .
+      target: airflow
+    environment:
+      <<: *environment
+      AIRFLOW_HOME: /project/.runtime/airflow
+      AIRFLOW__CORE__DAGS_FOLDER: /project/dags
+      AIRFLOW__CORE__LOAD_EXAMPLES: "False"
+      AIRFLOW__API__HOST: 127.0.0.1
