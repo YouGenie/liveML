@@ -3,6 +3,9 @@ x-project: &project
   build:
     context: .
     target: project
+    args:
+      HOST_UID: ${HOST_UID:-1000}
+      HOST_GID: ${HOST_GID:-1000}
   user: "${HOST_UID:-1000}:${HOST_GID:-1000}"
   network_mode: host
   volumes:
@@ -41,6 +44,9 @@ services:
     build:
       context: .
       target: airflow
+      args:
+        HOST_UID: ${HOST_UID:-1000}
+        HOST_GID: ${HOST_GID:-1000}
     environment:
       <<: *environment
       AIRFLOW_HOME: /project/.runtime/airflow

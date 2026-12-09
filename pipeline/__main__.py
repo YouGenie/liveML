@@ -141,6 +141,7 @@ def run_cases(adapter: Classifier, inputs: dict, run_name: str, mlflow_api):
             if index == 0:
                 with mlflow_api.start_span(
                     name="classify_example_ticket", span_type="LLM",
+                    run_id=mlflow_api.active_run().info.run_id,
                     attributes={"eval_case": case.id, "model": version.model}
                 ) as span:
                     response = client.post("/predict", json={"text": case.text})

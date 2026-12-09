@@ -3,6 +3,12 @@ ENV PATH="/opt/project/bin:$PATH" PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 H
 WORKDIR /project
 COPY requirements.txt .
 RUN python -m venv /opt/project && pip install --no-cache-dir -r requirements.txt && pip check
+ARG HOST_UID=1000
+ARG HOST_GID=1000
+RUN if ! getent group "$HOST_GID" >/dev/null; then groupadd -g "$HOST_GID" ticketrouter; fi \
+    && if ! getent passwd "$HOST_UID" >/dev/null; then \
+        useradd --create-home --uid "$HOST_UID" --gid "$HOST_GID" ticketrouter; \
+    fi
 COPY app app
 COPY pipeline pipeline
 COPY prompts prompts
