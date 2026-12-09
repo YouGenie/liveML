@@ -1,0 +1,28 @@
+[
+  {
+    "path": "/health",
+    "status": 200,
+    "response": {
+      "status": "ready"
+    }
+  },
+  {
+    "path": "/version",
+    "status": 200,
+    "response": {
+      "version": "candidate-v1",
+      "commit": "8bbe9721f58d1d935d5f12dd16bbbb7546c00f70",
+      "model": "gemma-4-12b",
+      "prompt_version": "prompts:/ticket-router-candidate/4"
+    }
+  },
+  {
+    "path": "/predict",
+    "status": 200,
+    "response": {
+      "category": "wifi",
+      "version": "candidate-v1",
+      "request_id": "449105c2-3236-4585-bd40-a6ae37bfa5f5"
+    }
+  }
+]

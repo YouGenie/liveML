@@ -1,0 +1,45 @@
+{
+  "report_sha256": "f00d71e32ef73117326a88370ce31273712d1124b4462cc01a9468aacc5fd31e",
+  "passed": true,
+  "accuracy": 1.0,
+  "correct": 18,
+  "valid": 18,
+  "failed_ids": [],
+  "mandatory_failure_ids": [],
+  "confusion_matrix": {
+    "account_access": {
+      "account_access": 5,
+      "wifi": 0,
+      "learning_portal": 0,
+      "manual_review": 0,
+      "error": 0
+    },
+    "wifi": {
+      "account_access": 0,
+      "wifi": 4,
+      "learning_portal": 0,
+      "manual_review": 0,
+      "error": 0
+    },
+    "learning_portal": {
+      "account_access": 0,
+      "wifi": 0,
+      "learning_portal": 4,
+      "manual_review": 0,
+      "error": 0
+    },
+    "manual_review": {
+      "account_access": 0,
+      "wifi": 0,
+      "learning_portal": 0,
+      "manual_review": 5,
+      "error": 0
+    }
+  },
+  "calls": 18,
+  "status_counts": {
+    "200": 18,
+    "422": 2
+  },
+  "median_model_request_ms": 687.36
+}

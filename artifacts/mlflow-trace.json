@@ -1,0 +1,67 @@
+{
+  "experiment_id": "1",
+  "run_id": "1d360cd745b24aefbc10661d1222ba7a",
+  "run_status": "FINISHED",
+  "prompt_registry_uri": "prompts:/ticket-router-candidate/4",
+  "trace": {
+    "info": {
+      "trace_id": "tr-b05abd4a5ab2ef9f3e4844ff43fc41bb",
+      "trace_location": {
+        "type": "MLFLOW_EXPERIMENT",
+        "mlflow_experiment": {
+          "experiment_id": "1"
+        }
+      },
+      "request_time": "2026-12-09T14:30:40.635Z",
+      "state": "OK",
+      "trace_metadata": {
+        "mlflow.trace.infoFinalized": "true",
+        "mlflow.source.type": "LOCAL",
+        "mlflow.trace_schema.version": "3",
+        "mlflow.source.name": "/project/pipeline/__main__.py",
+        "mlflow.trace.sizeStats": "{\"total_size_bytes\": 3017, \"num_spans\": 1, \"max\": 1168, \"p25\": 1168, \"p50\": 1168, \"p75\": 1168}",
+        "mlflow.trace.sizeBytes": "3017",
+        "mlflow.traceOutputs": "{\"status_code\": 200, \"category\": \"account_access\", \"version\": \"dag-edb55c633047f00aff80\", \"request_id\": \"5318baa5-52be-4e0d-8534-3152ff01c618\"}",
+        "mlflow.sourceRun": "1d360cd745b24aefbc10661d1222ba7a",
+        "mlflow.user": "ticketrouter",
+        "mlflow.traceInputs": "{\"text\": \"После смены телефона перестали приходить коды для входа в университетскую почту.\"}"
+      },
+      "tags": {
+        "mlflow.artifactLocation": "mlflow-artifacts:/1/traces/tr-b05abd4a5ab2ef9f3e4844ff43fc41bb/artifacts",
+        "mlflow.traceName": "classify_example_ticket",
+        "mlflow.trace.spansLocation": "TRACKING_STORE"
+      },
+      "request_preview": "{\"text\": \"После смены телефона перестали приходить коды для входа в университетскую почту.\"}",
+      "response_preview": "{\"status_code\": 200, \"category\": \"account_access\", \"version\": \"dag-edb55c633047f00aff80\", \"request_id\": \"5318baa5-52be-4e0d-8534-3152ff01c618\"}",
+      "execution_duration_ms": 799
+    },
+    "data": {
+      "spans": [
+        {
+          "trace_id": "sFq9Slqy758+SET/Q/xBuw==",
+          "span_id": "D4ok8cSSxXY=",
+          "parent_span_id": null,
+          "name": "classify_example_ticket",
+          "kind": "SPAN_KIND_INTERNAL",
+          "start_time_unix_nano": 1796826640635284684,
+          "end_time_unix_nano": 1796826641434827468,
+          "events": [],
+          "status": {
+            "code": "STATUS_CODE_OK",
+            "message": ""
+          },
+          "attributes": {
+            "mlflow.traceRequestId": "\"tr-b05abd4a5ab2ef9f3e4844ff43fc41bb\"",
+            "mlflow.spanType": "\"LLM\"",
+            "eval_case": "\"R01\"",
+            "model": "\"gemma-4-12b\"",
+            "mlflow.spanInputs": "{\"text\": \"После смены телефона перестали приходить коды для входа в университетскую почту.\"}",
+            "mlflow.spanOutputs": "{\"status_code\": 200, \"category\": \"account_access\", \"version\": \"dag-edb55c633047f00aff80\", \"request_id\": \"5318baa5-52be-4e0d-8534-3152ff01c618\"}",
+            "mlflow.spanLogLevel": "20"
+          },
+          "links": []
+        }
+      ]
+    }
+  }
+}

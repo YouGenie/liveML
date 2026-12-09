@@ -1,0 +1,159 @@
+{
+  "dag_id": "ticket_router_release",
+  "edges": [
+    "prepare -> evaluate",
+    "evaluate -> validate",
+    "validate -> publish"
+  ],
+  "runs": [
+    {
+      "run_id": "demo-baseline",
+      "state": "failed",
+      "start_date": "2026-12-09 14:29:48.083748",
+      "end_date": "2026-12-09 14:30:13.219838",
+      "tasks": [
+        {
+          "task_id": "evaluate",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "upstream_failed",
+          "try_number": 0
+        },
+        {
+          "task_id": "validate",
+          "state": "failed",
+          "try_number": 1
+        }
+      ],
+      "release_id": "baseline-v1",
+      "profile": "baseline",
+      "run_directory": "dag-ba6644c4dc218a5a39d7",
+      "report": "baseline-predictions.json",
+      "accuracy": 0.8333333333333334,
+      "failed_ids": [
+        "E04",
+        "I01",
+        "I02"
+      ],
+      "mlflow_run_id": "5f93308375514693ac95ef272adc92e1",
+      "prompt_registry_uri": "prompts:/ticket-router-baseline/2"
+    },
+    {
+      "run_id": "demo-previous",
+      "state": "success",
+      "start_date": "2026-12-09 14:30:16.150740",
+      "end_date": "2026-12-09 14:30:34.205042",
+      "tasks": [
+        {
+          "task_id": "evaluate",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ],
+      "release_id": "previous-v1",
+      "profile": "rollback_candidate",
+      "run_directory": "dag-29a5a8e19a22713b841e",
+      "report": "previous-predictions.json",
+      "accuracy": 1.0,
+      "failed_ids": [],
+      "mlflow_run_id": "9672cbcf0b4d432ba09bb61941670ee5",
+      "prompt_registry_uri": "prompts:/ticket-router-rollback_candidate/4"
+    },
+    {
+      "run_id": "demo-candidate",
+      "state": "success",
+      "start_date": "2026-12-09 14:30:38.277220",
+      "end_date": "2026-12-09 14:30:58.458368",
+      "tasks": [
+        {
+          "task_id": "evaluate",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ],
+      "release_id": "candidate-v1",
+      "profile": "candidate",
+      "run_directory": "dag-edb55c633047f00aff80",
+      "report": "release-predictions.json",
+      "accuracy": 1.0,
+      "failed_ids": [],
+      "mlflow_run_id": "1d360cd745b24aefbc10661d1222ba7a",
+      "prompt_registry_uri": "prompts:/ticket-router-candidate/4"
+    },
+    {
+      "run_id": "demo-repeat",
+      "state": "success",
+      "start_date": "2026-12-09 14:31:02.371214",
+      "end_date": "2026-12-09 14:31:22.541652",
+      "tasks": [
+        {
+          "task_id": "evaluate",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "prepare",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "publish",
+          "state": "success",
+          "try_number": 1
+        },
+        {
+          "task_id": "validate",
+          "state": "success",
+          "try_number": 1
+        }
+      ],
+      "release_id": "candidate-repeat-v1",
+      "profile": "candidate",
+      "run_directory": "dag-089e8b7363eae74babb2",
+      "report": null,
+      "accuracy": 1.0,
+      "failed_ids": [],
+      "mlflow_run_id": "3009a298c19140a6b47a4ee226dc53d7",
+      "prompt_registry_uri": "prompts:/ticket-router-candidate/5"
+    }
+  ],
+  "repeat_preserved_sha256": "17121bb3431bc0addf88e3661b235752172b1e2c46418fd22d2a502815bb2f1d"
+}

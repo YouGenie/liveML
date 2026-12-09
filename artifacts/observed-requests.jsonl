@@ -1,0 +1,17 @@
+{"request_id": "64458e12-84a5-44c4-b1ef-8fb35a44f6eb", "status": 200, "version": "previous-v1", "duration_ms": 0.99, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "52da2618-4f39-4e09-8691-aeaeacfccafc", "status": 200, "version": "previous-v1", "duration_ms": 0.36, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "b2be3923-69e3-4e85-a5d2-8046a81ea178", "status": 200, "version": "previous-v1", "duration_ms": 0.42, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "829304c7-0752-471c-8d35-84492a1a99b3", "status": 200, "version": "previous-v1", "duration_ms": 545.69, "input_chars": 55, "input_tokens": 404, "output_tokens": 12}
+{"request_id": "ddd0b17f-59ed-4c6c-bc42-d4f5e5b541bc", "status": 200, "version": "candidate-v1", "duration_ms": 0.93, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "a26e2de2-998b-4f0d-85ec-eb54d433d6c7", "status": 200, "version": "candidate-v1", "duration_ms": 0.38, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "89b43c45-db23-4b0c-b3f9-907ab16703ec", "status": 200, "version": "candidate-v1", "duration_ms": 0.4, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "449105c2-3236-4585-bd40-a6ae37bfa5f5", "status": 200, "version": "candidate-v1", "duration_ms": 697.72, "input_chars": 55, "input_tokens": 562, "output_tokens": 17}
+{"request_id": "4e6cca42-36c5-4cfd-9f32-68c6c7a35e9e", "status": 422, "version": "candidate-v1", "duration_ms": 0.42, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "99141587-4979-4c74-b333-9e0633c2a05e", "status": 200, "version": "previous-v1", "duration_ms": 1.12, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "922a2555-77ff-4ad8-b113-dc41158ab1e8", "status": 200, "version": "previous-v1", "duration_ms": 0.37, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "50aa92fb-e2e5-4d0d-8ef2-e8b8d7189d26", "status": 200, "version": "previous-v1", "duration_ms": 0.39, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "422451b1-76f8-41b6-87c7-30011ba47981", "status": 200, "version": "previous-v1", "duration_ms": 504.18, "input_chars": 55, "input_tokens": 404, "output_tokens": 12}
+{"request_id": "99184f7e-d541-46da-a9fa-299665c086e2", "status": 200, "version": "candidate-v1", "duration_ms": 0.91, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "7ea92cbb-ac76-44dc-88ef-c601788778eb", "status": 200, "version": "candidate-v1", "duration_ms": 0.38, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "782caf83-1e61-4616-8d14-faa6e344e05f", "status": 200, "version": "candidate-v1", "duration_ms": 0.39, "input_chars": null, "input_tokens": null, "output_tokens": null}
+{"request_id": "0f8ca09b-2109-4626-a535-9a92a83a0508", "status": 200, "version": "candidate-v1", "duration_ms": 618.21, "input_chars": 55, "input_tokens": 562, "output_tokens": 17}

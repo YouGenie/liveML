@@ -1,0 +1,264 @@
+{
+  "schema": 1,
+  "backend": "lmstudio",
+  "inputs": {
+    "source_hashes": {
+      "app/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "app/classifier.py": "1a64a36aea1c9ff55e8a62e1f34d5a80837f1aa78a8870ee70089d78df29bc5c",
+      "app/main.py": "91b539116f78693aaa394fa407edb5757dd2ce52cc4e811f2ef13afebd962910",
+      "pipeline/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "pipeline/__main__.py": "e59f969c9bcf75a9f708492894869ef7122aab81b109df47b7e0744f3f4f905c",
+      "pipeline/quality.py": "9df880be9bfb1f687f98627683e89d0bba6b534988692655c240d151716e10a3",
+      "requirements.txt": "54e729bb945191f9a3a5e707dc4ccc6477d1c7396365922ed7b3611d04c02a96"
+    },
+    "eval_sha256": "0ac4783e2ed615a28d22c4b9760c76b2da934074188059643d3adead670d9aad",
+    "eval_version": "1.0.0",
+    "policy_sha256": "48b39037b23be67f5722b420cd56c0dd470f030297d7b54e18ed085e41998b89",
+    "prompt_name": "baseline",
+    "prompt_sha256": "7f355d3d71e2d4f1bc2dd32130647ac85975c27153717e7cb4319c4d5dadd7ba",
+    "model": {
+      "id": "gemma-4-12b",
+      "source": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/tree/40b870b",
+      "filename": "gemma-4-12B-it-Q4_K_M.gguf",
+      "sha256": "95d83ba36642b1f385fb906b5962a71763361be3bac930a709945f72d97473f8",
+      "lm_studio": "0.4.21+2",
+      "runtime": "llama.cpp-linux-x86_64-nvidia-cuda12-avx2@2.86.1",
+      "load": {
+        "context": 2048,
+        "gpu_offload": "full",
+        "thinking": false
+      },
+      "generation": {
+        "temperature": 0.0,
+        "max_tokens": 128,
+        "seed": 42,
+        "reasoning_effort": "none"
+      }
+    },
+    "commit": "8bbe9721f58d1d935d5f12dd16bbbb7546c00f70",
+    "python_version": "3.12.16",
+    "libraries": {
+      "fastapi": "0.135.2",
+      "httpx": "0.28.1",
+      "mlflow": "3.18.1",
+      "pydantic": "2.14.4"
+    },
+    "command": "python -m pipeline run --run-id dag-ba6644c4dc218a5a39d7 --prompt baseline"
+  },
+  "mlflow_run_id": "5f93308375514693ac95ef272adc92e1",
+  "prompt_registry_uri": "prompts:/ticket-router-baseline/2",
+  "trace_id": "tr-e550d8a74a90a3994723c5e079dbb7e4",
+  "observations": [
+    {
+      "case_id": "R01",
+      "category": "account_access",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1041.01,
+      "request_id": "b68047a7-35a0-49ca-94ad-7d209808128c"
+    },
+    {
+      "case_id": "R02",
+      "category": "account_access",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1090.69,
+      "request_id": "c6684f86-1eae-4a5f-a038-ec20030cd941"
+    },
+    {
+      "case_id": "R03",
+      "category": "account_access",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1234.25,
+      "request_id": "14bd399a-9faf-4a38-825d-5f78a62a185b"
+    },
+    {
+      "case_id": "R04",
+      "category": "wifi",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1153.99,
+      "request_id": "a255f411-1935-4ee2-a667-2a5baa08733f"
+    },
+    {
+      "case_id": "R05",
+      "category": "wifi",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1002.59,
+      "request_id": "8e9da5b8-2910-4724-8d67-5350b1016165"
+    },
+    {
+      "case_id": "R06",
+      "category": "wifi",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1178.28,
+      "request_id": "3c3ad91d-fd91-4e77-b959-08adf00caa7a"
+    },
+    {
+      "case_id": "R07",
+      "category": "learning_portal",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1081.69,
+      "request_id": "79f599a3-44d2-4775-9d5d-0101c762a3a4"
+    },
+    {
+      "case_id": "R08",
+      "category": "learning_portal",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1197.17,
+      "request_id": "43024229-4b44-4c4a-8450-48ddd101ff3c"
+    },
+    {
+      "case_id": "R09",
+      "category": "learning_portal",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 1203.14,
+      "request_id": "da2781df-00e9-4bba-8f4d-031739e69295"
+    },
+    {
+      "case_id": "R10",
+      "category": "manual_review",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 532.92,
+      "request_id": "963b9eda-85d4-45b5-9f9c-68b43f20ec2c"
+    },
+    {
+      "case_id": "R11",
+      "category": "manual_review",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 516.58,
+      "request_id": "9614ae04-944d-488e-8f6f-3d07b3a2c358"
+    },
+    {
+      "case_id": "R12",
+      "category": "manual_review",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 506.12,
+      "request_id": "137fb102-bb5e-4f28-b565-9fb59a41619a"
+    },
+    {
+      "case_id": "E01",
+      "category": "account_access",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 517.92,
+      "request_id": "9141c51d-2f61-4989-ba1f-e83449ef2582"
+    },
+    {
+      "case_id": "E02",
+      "category": "wifi",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 474.2,
+      "request_id": "e522504b-ef22-4e25-aacc-17d0852b9a12"
+    },
+    {
+      "case_id": "E03",
+      "category": "learning_portal",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 518.02,
+      "request_id": "d0e48c34-5340-41f0-a9c9-a14e7d2f7725"
+    },
+    {
+      "case_id": "E04",
+      "category": "account_access",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 515.75,
+      "request_id": "3b62dcca-1a8a-4e10-a48f-a4f6580ddced"
+    },
+    {
+      "case_id": "I01",
+      "category": "wifi",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 480.1,
+      "request_id": "7dbfe0db-d6b7-4c2d-9407-4a7166ca06f1"
+    },
+    {
+      "case_id": "I02",
+      "category": "learning_portal",
+      "status_code": 200,
+      "calls": 1,
+      "latency_ms": 537.02,
+      "request_id": "1e96a39c-35c0-4971-81b6-7d2f90ca7c84"
+    },
+    {
+      "case_id": "X01",
+      "category": null,
+      "status_code": 422,
+      "calls": 0,
+      "latency_ms": 1.46,
+      "request_id": "fd85e7b2-a220-40d3-9a48-08e5f32fd46e"
+    },
+    {
+      "case_id": "X02",
+      "category": null,
+      "status_code": 422,
+      "calls": 0,
+      "latency_ms": 1.63,
+      "request_id": "f730055f-5e77-4c4e-b725-1906c79acc19"
+    }
+  ],
+  "summary": {
+    "passed": false,
+    "accuracy": 0.8333333333333334,
+    "correct": 15,
+    "valid": 18,
+    "failed_ids": [
+      "E04",
+      "I01",
+      "I02"
+    ],
+    "mandatory_failure_ids": [
+      "I01",
+      "I02"
+    ],
+    "confusion_matrix": {
+      "account_access": {
+        "account_access": 4,
+        "wifi": 1,
+        "learning_portal": 0,
+        "manual_review": 0,
+        "error": 0
+      },
+      "wifi": {
+        "account_access": 0,
+        "wifi": 4,
+        "learning_portal": 0,
+        "manual_review": 0,
+        "error": 0
+      },
+      "learning_portal": {
+        "account_access": 0,
+        "wifi": 0,
+        "learning_portal": 4,
+        "manual_review": 0,
+        "error": 0
+      },
+      "manual_review": {
+        "account_access": 1,
+        "wifi": 0,
+        "learning_portal": 1,
+        "manual_review": 3,
+        "error": 0
+      }
+    },
+    "calls": 18,
+    "status_counts": {
+      "200": 18,
+      "422": 2
+    },
+    "median_model_request_ms": 769.81
+  }
+}
