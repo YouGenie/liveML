@@ -1,0 +1,8 @@
+.git
+.env
+.runtime
+.venv
+**/__pycache__
+.pytest_cache
+*.gguf
+artifacts

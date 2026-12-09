@@ -1,0 +1,7 @@
+{
+  "eval_version": "1.0.0",
+  "policy_version": "1.0.0",
+  "counts": {"regular": 12, "edge": 4, "instruction": 2, "invalid": 2},
+  "minimum_correct": 16,
+  "required_kinds": ["instruction", "invalid"]
+}
