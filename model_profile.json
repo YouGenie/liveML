@@ -2,9 +2,18 @@
   "id": "gemma-4-12b",
   "source": "https://huggingface.co/lmstudio-community/gemma-4-12B-it-GGUF/tree/40b870b",
   "filename": "gemma-4-12B-it-Q4_K_M.gguf",
-  "sha256": null,
-  "lm_studio": null,
-  "runtime": null,
-  "load": {"context": 2048, "gpu_offload": "full", "thinking": false},
-  "generation": {"temperature": 0.0, "max_tokens": 128, "seed": 42}
+  "sha256": "95d83ba36642b1f385fb906b5962a71763361be3bac930a709945f72d97473f8",
+  "lm_studio": "0.4.21+2",
+  "runtime": "llama.cpp-linux-x86_64-nvidia-cuda12-avx2@2.86.1",
+  "load": {
+    "context": 2048,
+    "gpu_offload": "full",
+    "thinking": false
+  },
+  "generation": {
+    "temperature": 0.0,
+    "max_tokens": 128,
+    "seed": 42,
+    "reasoning_effort": "none"
+  }
 }

@@ -51,7 +51,9 @@ def model_profile() -> dict:
         raise ValueError("Expected the SHA-256 of the local model file")
     if not isinstance(profile.get("load"), dict):
         raise ValueError("Missing model load settings")
-    if set(profile.get("generation", {})) != {"temperature", "max_tokens", "seed"}:
+    required = {"temperature", "max_tokens", "seed"}
+    generation = set(profile.get("generation", {}))
+    if not required <= generation <= (required | {"reasoning_effort"}):
         raise ValueError("Model generation settings must include temperature, max_tokens and seed")
     return profile
 

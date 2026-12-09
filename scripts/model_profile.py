@@ -11,6 +11,7 @@ parser.add_argument("--id", required=True)
 parser.add_argument("--source", required=True)
 parser.add_argument("--studio", required=True)
 parser.add_argument("--runtime", required=True)
+parser.add_argument("--reasoning-effort", choices=["none"])
 parser.add_argument("--context", type=int, default=2048)
 parser.add_argument("--gpu-offload", choices=["full", "cpu"], required=True)
 args = parser.parse_args()
@@ -19,6 +20,9 @@ with args.gguf.open("rb") as file:
         parser.error("Expected a complete GGUF model file")
     file.seek(0)
     checksum = hashlib.file_digest(file, "sha256").hexdigest()
+generation = {"temperature": 0.0, "max_tokens": 128, "seed": 42}
+if args.reasoning_effort:
+    generation["reasoning_effort"] = args.reasoning_effort
 print(json.dumps({
     "id": args.id,
     "source": args.source,
@@ -27,5 +31,5 @@ print(json.dumps({
     "lm_studio": args.studio,
     "runtime": args.runtime,
     "load": {"context": args.context, "gpu_offload": args.gpu_offload, "thinking": False},
-    "generation": {"temperature": 0.0, "max_tokens": 128, "seed": 42},
+    "generation": generation,
 }, ensure_ascii=False, indent=2))
