@@ -1,3 +1,4 @@
+import json
 from dataclasses import dataclass
 from enum import StrEnum
 from typing import Protocol
@@ -42,18 +43,23 @@ class LMStudioClassifier:
     ):
         self.client = client
         self.model_id = model_id
-        self.prompt = prompt
+        self.system_prompt, separator, user_prompt = prompt.partition("\n---USER---\n")
+        self.user_prompt = user_prompt.strip() if separator else None
         self.generation = generation
 
     def classify(self, text: str) -> Prediction:
+        user_text = text
+        if self.user_prompt is not None:
+            ticket_data = json.dumps({"ticket": text}, ensure_ascii=False)
+            user_text = self.user_prompt.replace("{ticket_json}", ticket_data)
         try:
             response = self.client.post(
                 "chat/completions",
                 json={
                     "model": self.model_id,
                     "messages": [
-                        {"role": "system", "content": self.prompt},
-                        {"role": "user", "content": text},
+                        {"role": "system", "content": self.system_prompt},
+                        {"role": "user", "content": user_text},
                     ],
                     "stream": False,
                     "response_format": {

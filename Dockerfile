@@ -26,6 +26,7 @@ COPY scripts scripts
 CMD ["uvicorn", "app.main:app", "--host", "127.0.0.1", "--port", "8000", "--no-access-log"]
 
 FROM project AS airflow
+ENV PATH="/opt/airflow/bin:/opt/project/bin:$PATH"
 COPY --from=airflow-deps /opt/airflow /opt/airflow
 COPY dags dags
 CMD ["/opt/airflow/bin/airflow", "standalone"]
