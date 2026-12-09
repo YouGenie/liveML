@@ -1,0 +1,58 @@
+{
+  "commit": "b849992567f9599675f42922a6ae7d70069c84f7",
+  "offline_tests": 18,
+  "offline_gate_network": "none",
+  "dag_run": "clean-clone",
+  "tasks": {
+    "prepare": "success",
+    "evaluate": "success",
+    "validate": "success",
+    "publish": "success"
+  },
+  "gate": {
+    "report_sha256": "7de9eec8fe8e990fc776a26c50f7599fd4bf46988bd165c863d1a2f29b1b9917",
+    "passed": true,
+    "accuracy": 1.0,
+    "correct": 18,
+    "valid": 18,
+    "failed_ids": [],
+    "mandatory_failure_ids": [],
+    "confusion_matrix": {
+      "account_access": {
+        "account_access": 5,
+        "wifi": 0,
+        "learning_portal": 0,
+        "manual_review": 0,
+        "error": 0
+      },
+      "wifi": {
+        "account_access": 0,
+        "wifi": 4,
+        "learning_portal": 0,
+        "manual_review": 0,
+        "error": 0
+      },
+      "learning_portal": {
+        "account_access": 0,
+        "wifi": 0,
+        "learning_portal": 4,
+        "manual_review": 0,
+        "error": 0
+      },
+      "manual_review": {
+        "account_access": 0,
+        "wifi": 0,
+        "learning_portal": 0,
+        "manual_review": 5,
+        "error": 0
+      }
+    },
+    "calls": 18,
+    "status_counts": {
+      "200": 18,
+      "422": 2
+    },
+    "median_model_request_ms": 700.82
+  },
+  "mlflow_run_id": "58116f92b2af47098432d9a9133f640b"
+}

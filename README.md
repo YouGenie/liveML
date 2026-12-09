@@ -1,6 +1,6 @@
 # Маршрутизация заявок в университетскую ИТ-поддержку
 
-Путь А. Сотрудник первой линии отправляет короткую русскоязычную заявку и получает одну из четырёх очередей: доступ к аккаунту, Wi-Fi, учебный портал или ручной разбор. FastAPI и оценка используют общий адаптер локальной Gemma 4 12B Instruct через LM Studio. Режим тестов использует подменяемый адаптер.
+Путь А. Сотрудник первой линии отправляет короткую русскоязычную заявку и получает результат маршрутизации. Доступны очереди доступа к аккаунту, Wi-Fi, учебного портала и ручного разбора. FastAPI и оценка используют общий адаптер локальной Gemma 4 12B Instruct через LM Studio. Режим тестов использует подменяемый адаптер.
 
 ## Окружение и модель
 
@@ -25,7 +25,7 @@ scripts/compose run --rm api python -m pipeline run --run-id candidate-01 --prom
 
 Команда `run` без `--release-id` оценивает и проверяет порог. Код 1 означает блокировку по порогу, код 2 — проблему входных данных или запуска. Новый прогон получает новый `run-id`. В `.runtime/runs/<run-id>/` сохраняются входы, прогнозы и решение проверки. В MLflow на порту 5000 видны прогон, зарегистрированный промпт и трасса. Причины двух ошибок фиксируются в паспорте по ID заявок. Оба промпта проверяются на тех же 20 входах, метрика считается на 18 валидных.
 
-Для повторной проверки сохранённой оценки используют `python -m pipeline gate --report artifacts/release-predictions.json` из Python 3.12 с установленными зависимостями. Можно выполнить и в образе, явно смонтировав папку отчётов:
+Для повторной проверки сохранённой оценки используют `python -m pipeline gate --report artifacts/release-predictions.json` из Python 3.12 с установленными зависимостями. Для запуска в контейнере смонтируйте папку отчётов.
 
 ~~~bash
 scripts/compose run --rm -v "$PWD/artifacts:/project/artifacts:ro" api \
@@ -40,13 +40,19 @@ scripts/compose run --rm -v "$PWD/artifacts:/project/artifacts:ro" api \
 scripts/compose up -d mlflow airflow
 scripts/compose logs airflow
 scripts/compose exec airflow /opt/airflow/bin/airflow dags list
+scripts/compose exec airflow /opt/airflow/bin/airflow dags unpause ticket_router_release
+scripts/compose exec airflow /opt/airflow/bin/airflow dags trigger ticket_router_release \
+  --run-id demo-baseline --conf '{"prompt":"baseline","release_id":"baseline-v1"}'
+scripts/compose exec airflow /opt/airflow/bin/airflow dags trigger ticket_router_release \
+  --run-id demo-previous --conf '{"prompt":"rollback_candidate","release_id":"previous-v1"}'
 scripts/compose exec airflow /opt/airflow/bin/airflow dags trigger ticket_router_release \
   --run-id demo-candidate --conf '{"prompt":"candidate","release_id":"candidate-v1"}'
 scripts/compose exec airflow /opt/airflow/bin/airflow dags trigger ticket_router_release \
-  --run-id demo-blocked --conf '{"prompt":"regression","release_id":"blocked-v1"}'
+  --run-id demo-repeat --conf '{"prompt":"candidate","release_id":"candidate-repeat-v1"}'
+scripts/compose exec airflow /opt/airflow/bin/airflow dags list-runs ticket_router_release
 ~~~
 
-Airflow UI находится на порту 8080. Данные входа для локального standalone хранятся в `.runtime/airflow`. При ручном запуске можно передать те же параметры в UI. Успешный прогон создаёт `.runtime/releases/<release-id>.json`. На регрессии задача `validate` падает, `publish` получает статус upstream failed, а манифест отсутствует. Для повтора указать новый `run-id` и новый `release_id`. Повтор не перезаписывает ранее выпущенный файл. Для отката сначала нужны два принятых выпуска.
+Airflow UI находится на порту 8080. Данные входа для локального standalone хранятся в `.runtime/airflow`. При ручном запуске можно передать те же параметры в UI. Успешный прогон создаёт `.runtime/releases/<release-id>.json`. На baseline из отчёта задача `validate` падает, `publish` получает статус upstream failed, а манифест отсутствует. Отдельный промпт `regression` можно запустить для демонстрации намеренной деградации. Для повтора указать новый `run-id` и новый `release_id`. Повтор не перезаписывает ранее выпущенный файл. Для отката сначала нужны два принятых выпуска.
 
 ~~~bash
 RELEASE_ID=candidate-v1 scripts/compose up -d --force-recreate api
