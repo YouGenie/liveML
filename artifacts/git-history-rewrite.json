@@ -1,0 +1,62 @@
+{
+  "description": "Экспортированные Git SHA приведены к переоформленной истории. Исходные замеры, ответы модели и фактические идентификаторы запусков получены до изменения истории.",
+  "commits": {
+    "frozen_evaluation_policy": {
+      "original_sha": "04424e71cdf46d74339f8cd4af552717a0a2569b",
+      "rewritten_sha": "d7b9c114d41e02e9847d115103b109756d4bf968"
+    },
+    "evaluation_and_docker_release": {
+      "original_sha": "38c3dc945b2f4dde5ab2f4ea50e61f128a2b4290",
+      "rewritten_sha": "8bbe9721f58d1d935d5f12dd16bbbb7546c00f70"
+    },
+    "clean_clone_source": {
+      "original_sha": "696975e8ddbce633281644b6a11cde1a77c54ec6",
+      "rewritten_sha": "b849992567f9599675f42922a6ae7d70069c84f7"
+    }
+  },
+  "report_sha256": {
+    "artifacts/baseline-predictions.json": {
+      "original_sha256": "d6607093f5effc8e810b9ffe96fc2e5755ccb7e407a60919a2f1829fbe4e5113",
+      "rewritten_sha256": "1404fc92eda660605faa84e0ef703155cb8741b59d33f54ac6b714dcdccbf9ff"
+    },
+    "artifacts/previous-predictions.json": {
+      "original_sha256": "53c5bd6f2fbcd6eba364ed0153f27df0bbaff5a276016cdb8fa79f2cd5f85dba",
+      "rewritten_sha256": "803ae473091539d64dff5e6fd4a7210a390d9fc65c1155acc6353623c6c4b507"
+    },
+    "artifacts/release-predictions.json": {
+      "original_sha256": "7646f8a133e0151a50afd278273f000f7f865e99a65cae241970118be8d5a20e",
+      "rewritten_sha256": "f00d71e32ef73117326a88370ce31273712d1124b4462cc01a9468aacc5fd31e"
+    },
+    "artifacts/docker-smoke-prior.json": {
+      "original_sha256": "c11f48d7f0601eaed4b5f3bf35ad76794d8f940d553a3949cfa11d9c8423090e",
+      "rewritten_sha256": "629ffb1011f572458805b1f2d3deba0b558db095350bc51db82d58710303711a"
+    },
+    "artifacts/docker-smoke-released.json": {
+      "original_sha256": "3756bc48cefd6543604aa3d3de48da5f06bae8cdbad491d6267078e7c7883eb2",
+      "rewritten_sha256": "85d032f47233024e278bc9eccfb90596883c43878d2e6d337a9215f4bdd0ccbb"
+    },
+    "artifacts/docker-smoke-rollback.json": {
+      "original_sha256": "c69ad4ae0da2bbf64d76b3327b3c3e7442860abbcfb019ae68baa025b98eca18",
+      "rewritten_sha256": "30e9f30b4798f8769603c2e95845ddb8d89273ff8df120a38c0ad698ad6178fa"
+    },
+    "artifacts/docker-smoke-restored.json": {
+      "original_sha256": "7315340e31f02b2f63bf41226b03d7ec6edf92ff4638289387c88112c483478e",
+      "rewritten_sha256": "ff1f3f31f459682d76c99a0b6da11ba0318eb0b21ad194e537bd7e33f770e540"
+    },
+    "artifacts/clean-clone.json": {
+      "original_sha256": "a84429e16358b0f2d8599b46a4dd3e8d97ed2db6ab1fef28ccc82d35b19d5387",
+      "rewritten_sha256": "3eb82b98ad6e0ffde36c50e40489ad034448ff051ecdb3e08456aa736febd508"
+    },
+    "artifacts/clean-clone-smoke.json": {
+      "original_sha256": "576ff57a62e3b29bfdd9da3369e7353b4775ebda0a28de0aac87df063ea1691d",
+      "rewritten_sha256": "ebe9a4be3bc625ab99dfd511dcabfa5c907fa4d82199c9c16a242da63d06ec18"
+    },
+    "artifacts/release-gate.json": {
+      "original_sha256": "a6135495e793384cd0a08d124ef0e4fff887e2317ccc7d7d44a42b2c1064963b",
+      "rewritten_sha256": "e879d1fd4694631eaca3a1feb52474d0cff01668379c30404933b305c9a3036f"
+    }
+  },
+  "original_docker_image_tag": "ticket-router:38c3dc945b2f",
+  "original_clean_clone_predictions_sha256": "7de9eec8fe8e990fc776a26c50f7599fd4bf46988bd165c863d1a2f29b1b9917",
+  "raw_runtime_records": "Исходные локальные отчёты, журнал экспериментов и данные MLflow/Airflow сохранены; их Git SHA и контрольные суммы относятся к фактическим запускам."
+}
